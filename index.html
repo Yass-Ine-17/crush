@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wait for it...</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffe4e1 0%, #ffc0cb 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Floating Background */
+        .floating-item {
+            position: absolute;
+            bottom: -50px;
+            user-select: none;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+            z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Card Styles */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px 25px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 90%;
+            width: 400px;
+        }
+
+        h1 { color: #d02090; margin-bottom: 20px; font-size: 1.8rem; }
+        p { color: #444; font-size: 1.1rem; margin-bottom: 30px; }
+
+        .btn-group { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        
+        .primary-btn { 
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 50px;
+            border: none;
+            background-color: #ff69b4; 
+            color: white; 
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+            width: 100%;
+            max-width: 220px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s ease;
+        }
+
+        /* The Fix: No button starts with clear positioning */
+        #noBtn { 
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            background-color: #fff; 
+            color: #ff1493; 
+            border: 2px solid #ff69b4; 
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            white-space: nowrap;
+        }
+
+        .hidden { display: none; }
+        
+        /* Loading Bar */
+        .loader {
+            width: 100%;
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .loader-fill {
+            height: 100%;
+            background: #ff69b4;
+            width: 0%;
+            transition: width 2s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="stage1">
+        <h1>I have a secret... 😅</h1>
+        <p>But first, lazmik takuni 7athra nafsiyen .</p>
+        <div class="btn-group" style="min-height: 120px;">
+            <button class="primary-btn" id="yesBtn1">I'M READY! ✨</button>
+            <div style="height: 60px; width: 100%; display: flex; justify-content: center; align-items: center;">
+                <button id="noBtn">Not ready 🙄</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container hidden" id="loading">
+        <h1>Calculating Courage...</h1>
+        <p>This is a 100% serious confession. Hang on!</p>
+        <div class="loader"><div class="loader-fill" id="fill"></div></div>
+    </div>
+
+    <div class="container hidden" id="stage2">
+        <h1>I have a crush on u</h1>
+        <p>I've realized that the more I know you, the more I want to know. I’m serious about this.chnya fi mo5ik :) ?</p>
+        <div class="btn-group">
+            <button class="primary-btn" onclick="showFinal()">Me too! ❤️</button>
+            <button class="primary-btn" onclick="showFinal()">Me too too! :) 💖</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="stage3">
+        <h1>Mission Accomplished! 🥰</h1>
+        <p>OW!! That's great soooo let's take our time with this and see how this will go . You're stuck with me now. hihiih </p>
+        <img src="In Love Cat GIF.gif" style="width:100%; border-radius:15px; margin-top:15px;">
+    </div>
+
+    <script>
+       // --- 1. GLOBAL VARIABLES ---
+const noBtn = document.getElementById('noBtn');
+const yesBtn1 = document.getElementById('yesBtn1');
+const instructionText = document.getElementById('instruction');
+const fillBar = document.getElementById('fill');
+
+let moveCount = 0;
+let yesScale = 1;
+
+// --- 2. BACKGROUND ANIMATION FUNCTION ---
+// Creates floating hearts, coffee, and pizza slices
+function createItem() {
+    const item = document.createElement('div');
+    item.classList.add('floating-item');
+    
+    const icons = ['❤️', '💖', '☕', '🍕', '♟️', '✨'];
+    item.innerText = icons[Math.floor(Math.random() * icons.length)];
+    
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.animationDuration = Math.random() * 2 + 4 + "s"; // Random speed
+    item.style.fontSize = Math.random() * 20 + 15 + "px";
+    
+    document.body.appendChild(item);
+    
+    // Clean up memory by removing the element after it floats away
+    setTimeout(() => { item.remove(); }, 6000);
+}
+
+// Start the background effect immediately
+setInterval(createItem, 400);
+
+// --- 3. THE "NO" BUTTON ESCAPE FUNCTION ---
+// Handles the 1600x900 safety logic and the 4-move minimum
+function moveNo() {
+    moveCount++;
+    
+    const padding = 50;
+    // Ensures it works on both big 1600x900 screens and small phones
+    const limitX = Math.min(window.innerWidth, 1000);
+    const limitY = Math.min(window.innerHeight, 700);
+    
+    const maxX = limitX - noBtn.offsetWidth - padding;
+    const maxY = limitY - noBtn.offsetHeight - padding;
+    
+    const x = Math.max(padding, Math.random() * maxX);
+    const y = Math.max(padding, Math.random() * maxY);
+    
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+    
+    // Funny feedback logic
+    const funnyPhrases = ["Nice try! 😂", "Too slow! 🐢", "Wait, what?", "Chess moves? ♟️", "Nope!", "Almost!"];
+    noBtn.innerText = funnyPhrases[Math.floor(Math.random() * funnyPhrases.length)];
+    
+    if (moveCount < 4) {
+        instructionText.innerText = `You must try at least ${4 - moveCount} more times! 😂`;
+    } else {
+        instructionText.innerText = "Okay, okay! You can click 'READY' now! ✨";
+    }
+    
+    // Make Yes button grow smoothly
+    yesScale += 0.25;
+    yesBtn1.style.transform = `scale(${yesScale})`;
+}
+
+// --- 4. NAVIGATION & LOADING FUNCTIONS ---
+// Handles moving from the invitation to the confession
+yesBtn1.addEventListener('click', () => {
+    // Enforcement: She MUST try the No button 4 times
+    if (moveCount < 4) {
+        alert("You have to try to say 'No' at least 4 times first! It's a game!");
+        return;
+    }
+
+    // Move to Loading Stage
+    document.getElementById('stage1').classList.add('hidden');
+    document.getElementById('loading').classList.remove('hidden');
+    noBtn.style.display = 'none'; // Permanently hide No button
+    
+    // Start Loading Bar
+    setTimeout(() => { fillBar.style.width = '100%'; }, 100);
+
+    // After 2.5 seconds, show the "I have a crush on u" page
+    setTimeout(() => {
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('stage2').classList.remove('hidden');
+    }, 2500);
+});
+
+// The final reveal
+function showFinal() {
+    document.getElementById('stage2').classList.add('hidden');
+    document.getElementById('stage3').classList.remove('hidden');
+    
+    // Success Celebration: Explosion of hearts!
+    setInterval(createItem, 80); 
+}
+
+// --- 5. EVENT LISTENERS ---
+noBtn.addEventListener('mouseover', moveNo);
+noBtn.addEventListener('touchstart', (e) => { 
+    e.preventDefault(); // Prevents mobile from "clicking" before moving
+    moveNo(); 
+});
+    </script>
+</body>
+</html>
